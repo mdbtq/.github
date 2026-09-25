@@ -60,6 +60,12 @@ on:
         required: false
       DEPLOY_SSH_KEY:
         required: false
+      # Build secrets, one `id=value` per line, for `RUN --mount=type=secret,id=…`
+      # in the Dockerfile. A secret mounted that way is in no layer and not in
+      # the image history, which a build argument would be. Optional: an app
+      # whose build needs no credentials never sets it.
+      BUILD_SECRETS:
+        required: false
 
 jobs:
   deploy:
@@ -104,6 +110,7 @@ jobs:
           context: .
           file: ${{ inputs.dockerfile }}
           build-args: ${{ inputs.build_args }}
+          secrets: ${{ secrets.BUILD_SECRETS }}
           push: true
           pull: true
           tags: |

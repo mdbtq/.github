@@ -12,7 +12,8 @@
 #       uses: mdbtq/.github/.github/workflows/deploy.yml@main
 #       secrets: inherit
 #
-# It builds the image, pushes it to GHCR and asks the host to switch to the new
+# It scans the app's history for secrets (secret-scan.yml), then builds the
+# image, pushes it to GHCR and asks the host to switch to the new
 # tag. The host already has the compose file and .env from provisioning, so
 # nothing but the tag travels — and deploy.sh rolls back on its own when the new
 # image fails its healthcheck.
@@ -68,7 +69,15 @@ on:
         required: false
 
 jobs:
+  # Nothing is built while the app's history holds a credential. A hit that is
+  # a false positive goes into the app's .gitleaksignore; see secret-scan.yml.
+  # Referenced by full path: inside a called workflow, a ./ path would not
+  # reliably resolve to this repository.
+  secret-scan:
+    uses: mdbtq/.github/.github/workflows/secret-scan.yml@main
+
   deploy:
+    needs: secret-scan
     runs-on: ubuntu-latest
     environment: ${{ inputs.environment }}
     # One deploy at a time per environment: two concurrent runs would race on

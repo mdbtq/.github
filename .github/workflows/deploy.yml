@@ -73,8 +73,13 @@ jobs:
   # a false positive goes into the app's .gitleaksignore; see secret-scan.yml.
   # Referenced by full path: inside a called workflow, a ./ path would not
   # reliably resolve to this repository.
+  # The scan only checks out the app, so it gets nothing beyond contents: read.
+  # Stated here so a caller that grants less fails at startup with a clear
+  # permissions error instead of an opaque checkout failure.
   secret-scan:
     uses: mdbtq/.github/.github/workflows/secret-scan.yml@main
+    permissions:
+      contents: read
 
   deploy:
     needs: secret-scan

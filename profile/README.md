@@ -1,4 +1,6 @@
-# MDBTQ
+# [MDBTQ](https://mdbtq.com)
 
-[MDBTQ](https://mdbtq.com) (formerly Media Boutique) builds data-driven, scalable digital products that enhance business systems with AI and open source technology.
+We architect the systems, infrastructure and capabilities that power the next generation of digital ventures — It's time to build.
+
+
 
